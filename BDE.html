@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Bureau des Étudiants</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#333;
+    transition:0.4s;
+}
+
+body.dark-mode{
+    background:#1f1f1f;
+    color:white;
+}
+
+header{
+    background:#1a73e8;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    text-decoration:underline;
+}
+
+.hero{
+    text-align:center;
+    padding:50px 20px;
+}
+
+.hero h1{
+    color:#1a73e8;
+    margin-bottom:10px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.6;
+}
+
+.info-bar{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.info-box{
+    background:white;
+    padding:15px 25px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+body.dark-mode .info-box{
+    background:#2d2d2d;
+}
+
+.btn{
+    background:#1a73e8;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#155ab6;
+}
+
+.search-container{
+    text-align:center;
+    margin:30px 0;
+}
+
+.search-container input{
+    width:300px;
+    max-width:90%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+.membre-mois{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.membre-mois h2{
+    color:#1a73e8;
+}
+
+.bde-members{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:20px;
+    flex-wrap:nowrap;
+}
+
+.member-card{
+    background:white;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    padding:20px;
+    text-align:center;
+    transition:0.3s;
+    width:220px;
+}
+
+.member-card:hover{
+    transform:translateY(-8px);
+}
+
+body.dark-mode .member-card{
+    background:#2d2d2d;
+}
+
+.member-card img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+.member-card h3{
+    color:#1a73e8;
+    margin-bottom:5px;
+}
+
+.member-card p{
+    line-height:1.5;
+}
+
+.like-btn{
+    margin-top:15px;
+}
+
+
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="BDE" height="50" width="60" class="logo">
+
+    <nav>
+        <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="acceuil.html">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" href="event.html" >Événements</a></li>
+                        <li class="nav-item"><a class="nav-link" href="BDE.html" >Le BDE</a></li>
+                        <li class="nav-item"><a class="nav-link" href="adhesion.html" >Adhésion</a></li>
+                        <li class="nav-item"><a class="nav-link" href="actualites.html" >Actualités</a></li>
+                        <li class="nav-item"><a class="nav-link" href="espace.html" >Espace membre</a></li>
+                        <li class="nav-item"><a class="nav-link" href="partenaire.html">Partenaires</a></li>
+                </ul>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Le Bureau des Étudiants</h1>
+
+    <p>
+        Le Bureau des Étudiants (BDE) anime la vie étudiante à travers
+        des événements sociaux, culturels et sportifs tout en représentant
+        les étudiants auprès de l’administration.
+    </p>
+
+    <br>
+
+    <button class="btn" onclick="toggleDarkMode()">
+         Mode sombre
+    </button>
+
+    <div class="info-bar">
+        <div class="info-box">
+            🕒 <span id="horloge"></span>
+        </div>
+
+        <div class="info-box">
+            👥 Membres :
+            <span id="compteur"></span>
+        </div>
+    </div>
+</section>
+
+<div class="search-container">
+    <input
+        type="text"
+        id="search"
+        placeholder="Rechercher un membre..."
+        onkeyup="rechercherMembre()"
+    >
+</div>
+
+<section class="membre-mois">
+    <h2> Membre du mois</h2>
+    <p>Khadija BenZair</p>
+</section>
+
+<section class="bde-members" id="membres">
+
+    <div class="member-card">
+        <img src="khadija.jpg" alt="Présidente">
+
+        <h3>Khadija BenZair</h3>
+
+        <p>
+            <strong>Présidente</strong><br>
+            Coordonne le BDE<br>
+            Représente les étudiants<br>
+            Prend les décisions importantes
+        </p>
+
+        <button class="btn like-btn"
+                onclick="like(this)">
+            ❤️ <span>0</span>
+        </button>
+    </div>
+
+    <div class="member-card">
+        <img src="manal.jpg" alt="Vice-Présidente">
+
+        <h3>Manal Boukhir</h3>
+
+        <p>
+            <strong>Vice-Présidente</strong><br>
+            Assiste la présidente<br>
+            Suit les projets<br>
+            La remplace si nécessaire
+        </p>
+
+        <button class="btn like-btn"
+                onclick="like(this)">
+            ❤️ <span>0</span>
+        </button>
+    </div>
+    <div class="member-card">
+        <img src="mariem.jpg" alt="Trésorière">
+
+        <h3>Mariam Salam</h3>
+
+        <p>
+            <strong>Trésorière</strong><br>
+            Gère le budget<br>
+            Tient la comptabilité<br>
+            Contrôle les dépenses
+        </p>
+
+        <button class="btn like-btn"
+                onclick="like(this)">
+            ❤️ <span>0</span>
+        </button>
+    </div>
+
+    <div class="member-card">
+        <img src="salma.jpg" alt="Communication">
+
+        <h3>Salma Boublil</h3>
+
+        <p>
+            <strong>Responsable Communication</strong><br>
+            Gère les réseaux sociaux<br>
+            Fait la promotion<br>
+            Réalise les affiches
+        </p>
+
+        <button class="btn like-btn"
+                onclick="like(this)">
+            ❤️ <span>0</span>
+        </button>
+    </div>
+
+    <div class="member-card">
+        <img src="Fati.jpeg"
+             alt="Secrétaire générale">
+
+        <h3>Fatima Ezzahra Hmiddouch</h3>
+
+        <p>
+            <strong>Secrétaire générale</strong><br>
+            Organise les réunions<br>
+            Rédige les procès-verbaux<br>
+            Gère les documents
+        </p>
+
+        <button class="btn like-btn"
+                onclick="like(this)">
+            ❤️ <span>0</span>
+        </button>
+    </div>
+
+</section>
+
+<section id="events"
+         style="padding:60px 20px; max-width:1000px; margin:auto;">
+
+    <h2 style="text-align:center; color:#1a73e8; margin-bottom:30px;">
+        🎉 Nos Événements
+    </h2>
+
+    <div class="bde-members">
+
+        <div class="member-card">
+            <h3>Journée d'intégration</h3>
+
+            <p>
+                Accueillir les nouveaux étudiants
+                et favoriser leur intégration.
+            </p>
+        </div>
+
+        <div class="member-card">
+            <h3>Tournoi sportif</h3>
+
+            <p>
+                Organiser des compétitions
+                pour renforcer l'esprit d'équipe.
+            </p>
+        </div>
+
+        <div class="member-card">
+            <h3>Sortie culturelle</h3>
+
+            <p>
+                Découvrir des lieux culturels
+                et partager des moments conviviaux.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section
+style="padding:60px 20px;
+max-width:1000px;
+margin:auto;
+text-align:center;">
+
+    <h2 style="color:#1a73e8; margin-bottom:20px;">
+        ✨ Nos Réalisations
+    </h2>
+
+    <p style="line-height:1.8;">
+        ✔ Organisation d'activités étudiantes<br>
+        ✔ Renforcement de la cohésion entre étudiants<br>
+        ✔ Participation à des événements culturels<br>
+        ✔ Promotion de l'engagement étudiant
+    </p>
+
+</section>
+
+<section <section id="contact"
+style="padding:60px 20px;
+max-width:900px;
+margin:auto;
+display:flex;
+flex-direction:column;
+align-items:center;">
+
+    <h2 style="text-align:center;
+               color:#1a73e8;
+               margin-bottom:30px;">
+
+        📩 Contact
+    </h2>
+
+    <form onsubmit="envoyerMessage(event)"
+      class="member-card"
+      style="width:80%; max-width:800px;">
+        <input type="text"
+               placeholder="Votre nom"
+               required
+               style="width:100%;
+                      padding:12px;
+                      margin-bottom:15px;">
+
+        <input type="email"
+               placeholder="Votre email"
+               required
+               style="width:100%;
+                      padding:12px;
+                      margin-bottom:15px;">
+
+        <textarea placeholder="Votre message"
+                  required
+                  style="width:100%;
+                         height:120px;
+                         padding:12px;
+                         margin-bottom:15px;"></textarea>
+
+        <button class="btn" type="submit">
+            Envoyer
+        </button>
+
+    </form>
+
+</section>
+
+<div id="toast"
+     style="
+     position:fixed;
+     bottom:20px;
+     right:20px;
+     background:#1a73e8;
+     color:white;
+     padding:15px;
+     border-radius:10px;
+     display:none;
+     z-index:9999;">
+
+    ✅ Message envoyé avec succès !
+</div>
+<button id="topBtn"
+        class="btn"
+        onclick="retourHaut()"
+        style="
+        position:fixed;
+        bottom:20px;
+        left:20px;">
+
+    ⬆
+</button>
+
+<footer style="
+background:#1a73e8;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:40px;">
+
+    <p>© 2026 Bureau des Étudiants</p>
+
+    <p>
+        Développé avec ❤️ par le BDE
+    </p>
+
+</footer>
+<script>
+
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("horloge").innerHTML =
+        now.toLocaleDateString("fr-FR") +
+        " | " +
+        now.toLocaleTimeString("fr-FR");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+
+
+document.getElementById("compteur").innerHTML =
+    document.querySelectorAll(".member-card img").length;
+
+
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+}
+
+
+
+function rechercherMembre() {
+
+    let input = document.getElementById("search").value.toLowerCase();
+
+    let cartes = document.querySelectorAll("#membres .member-card");
+
+    cartes.forEach(function(carte) {
+
+        let texte = carte.innerText.toLowerCase();
+
+        if (texte.includes(input)) {
+            carte.style.display = "block";
+        } else {
+            carte.style.display = "none";
+        }
+
+    });
+}
+
+function like(button) {
+
+    let compteur = button.querySelector("span");
+
+    compteur.innerHTML =
+        parseInt(compteur.innerHTML) + 1;
+
+}
+
+function afficherToast() {
+
+    let toast = document.getElementById("toast");
+
+    toast.style.display = "block";
+
+    setTimeout(function() {
+
+        toast.style.display = "none";
+
+    }, 3000);
+}
+
+
+
+function envoyerMessage(event) {
+
+    event.preventDefault();
+
+    afficherToast();
+
+    event.target.reset();
+}
+
+
+
+function retourHaut() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+window.addEventListener("scroll", function() {
+
+    let btn = document.getElementById("topBtn");
+
+    if (window.scrollY > 300) {
+
+        btn.style.display = "block";
+
+    } else {
+
+        btn.style.display = "none";
+
+    }
+
+});
+
+
+document.getElementById("topBtn").style.display = "none";
+
+
+
+const cartes = document.querySelectorAll(".member-card");
+
+cartes.forEach(function(carte, index) {
+
+    carte.style.opacity = "0";
+    carte.style.transform = "translateY(30px)";
+
+    setTimeout(function() {
+
+        carte.style.transition = "0.7s";
+
+        carte.style.opacity = "1";
+
+        carte.style.transform = "translateY(0)";
+
+    }, index * 200);
+
+});
+
+
+
+setTimeout(function() {
+
+    afficherToast();
+
+    document.getElementById("toast").innerHTML =
+        "🎉 Bienvenue sur le site du BDE !";
+
+}, 1000);
+
+</script>
+
+</body>
+</html>

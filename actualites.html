@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Soirée d’intégration - BDE</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+        <style>
+            :root {
+                --blue: #1a73e8;
+                --orange: #f57c00;
+                --white: #ffffff;
+            }
+            body {
+                font-family: 'Roboto', sans-serif;
+                padding-top: 80px; /* espace pour navbar fixe */
+            }
+            nav{
+            background-color:#1a73e8 ;
+        }
+            .card-title{
+                font-size: 2rem;
+                font-weight: 700;
+                margin-bottom: 40px;
+                color: var(--blue);
+            }
+            .btn-orange {
+                background-color: #ff7f50;
+                color: white;
+                border: none;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s;
+            }
+            .btn-orange:hover {
+                background-color: #ff6333;
+                animation: bounce 0.5s;
+            }
+            .navbar-light .nav-link.active {
+                color: #ff7f50;
+                font-weight: bold;
+            }
+            .card-img-top {
+                width: 65%;              
+                max-height: 280px;           
+                margin: 20px auto 0;      
+                display: block;
+                transition: transform 0.4s ease;
+
+            }    
+            .card-img-top:hover {
+                transform: translateY(-5px);
+            }
+            .card, .border {
+                border-radius: 8px;
+                transition: all 0.3s;
+            }
+            .card:hover, .border:hover {
+                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            }
+            .border {
+                background-color: #f8f9fa;
+                padding: 10px;
+                margin-bottom: 15px;
+            }
+            .border:hover {
+                background-color: #e9ecef;
+            }
+            .fade-in {
+                opacity: 0;
+                animation: fadeIn 1s forwards;
+            }
+            @keyframes fadeIn {
+                to { opacity: 1; }
+            }
+            @keyframes bounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-5px); }
+            }
+            h2:hover {
+                transform: scale(1.05);
+                transition: 0.3s;
+            }
+            footer {
+                background: var(--blue);
+                color: white;
+                padding: 20px 0;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark shadow-sm fixed-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                    <img src="logo.png" alt="BDE" height="50">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <button id="darkModeBtn" class="btn btn-sm btn-outline-dark ms-3">
+                    🌙 Mode sombre
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto fw-semibold">
+                        <li class="nav-item"><a class="nav-link" href="acceuil.html">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" href="event.html">Événements</a></li>
+                        <li class="nav-item"><a class="nav-link" href="BDE.html">Le BDE</a></li>
+                        <li class="nav-item"><a class="nav-link" href="adhesion.html">Adhésion</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="actualites.html">Actualités</a></li>
+                        <li class="nav-item"><a class="nav-link" href="partenaire.html">Partenaires</a></li>
+                        <li class="nav-item"><a class="nav-link" href="espace.html">Espace membre</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>      
+
+
+        <div class="container py-5 fade-in">
+            <div class="card my-5 shadow-sm">
+                <img src="journee_integr.jpg" class="card-img-top" alt="Soirée d’intégration">
+                <div class="card-body">
+                    <h2 class="card-title">Journée d’intégration</h2>
+                    <p class="text-muted">Publié le 10 Octobre 2025</p>
+                    <p class="card-text">
+                        Le Bureau des Étudiants (BDE) organise une journée d’intégration pour accueillir
+                        les nouveaux étudiants de l’école. L’événement inclura des jeux, des activités 
+                        culturelles et une présentation des membres du BDE.
+                    </p>
+                    <p class="card-text">
+                        Objectif : renforcer la cohésion entre étudiants, favoriser l’échange et 
+                        l’intégration des nouveaux membres.
+                    </p>
+                    <hr>
+                    <h4>Commentaires</h4>
+                    <form class="mb-4">
+                        <textarea class="form-control mb-2" placeholder="Votre commentaire"></textarea>
+                        <button class="btn btn-orange">Publier</button>
+                    </form>
+                    <div class="border">
+                        <strong>Étudiant 1</strong>
+                        <p>Super initiative ! Hâte d’y être 👏</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card my-5 shadow-sm">
+                <img src="sortie.jpg" class="card-img-top " alt="Sortie culturelle">
+                <div class="card-body">
+                    <h2 class="card-title">Sortie culturelle</h2>
+                    <p class="text-muted">Publié le 20 Octobre 2025</p>
+                    <p class="card-text">
+                        Le BDE organise une sortie culturelle pour les étudiants. Cette sortie permettra
+                        d’explorer des lieux historiques et d’apprendre davantage sur la culture locale.
+                    </p>
+                    <p class="card-text">
+                        L’événement est ouvert à tous les membres et il est conseillé de s’inscrire à l’avance
+                        via le site web du BDE.
+                    </p>
+                    <hr>
+                    <h4>Commentaires</h4>
+                    <form class="mb-4">
+                        <textarea class="form-control mb-2" placeholder="Votre commentaire"></textarea>
+                        <button class="btn btn-orange">Publier</button>
+                    </form>
+                    <div class="border">
+                        <strong>Étudiante 2</strong>
+                        <p>Ça a l’air très intéressant ! Je m’inscris 😃</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card my-5 shadow-sm">
+                <img src="Etudiant-4-1.jpg" class="card-img-top  alt="Conférence Étudiante">
+                <div class="card-body">
+                    <h2 class="card-title">Conférence Étudiante</h2>
+                    <p class="text-muted">Publié le 30 Octobre 2025</p>
+                    <p class="card-text">
+                        Le BDE organise une conférence sur le développement personnel et les compétences
+                        professionnelles pour les étudiants. Des intervenants experts partageront leurs
+                        et conseils pratiques.
+                    </p>
+                    <p class="card-text">
+                        L’événement est ouvert à tous les étudiants et inclut un temps de questions/réponses
+                        les intervenants.
+                    </p>
+                    <hr>
+                    <h4>Commentaires</h4>
+                    <form class="mb-4">
+                        <textarea class="form-control mb-2" placeholder="Votre commentaire"></textarea>
+                        <button class="btn btn-orange">Publier</button>
+                    </form>
+                    <div class="border">
+                        <strong>Étudiant 3</strong>
+                        <p>Je suis impatient de participer à cette conférence !</p>
+                    <div>
+                <div>
+            </div>
+        </div>
+
+        <footer>
+            <p>BDE - Tous droits réservés © 2025</p>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <button id="topBtn" class="btn btn-primary" style="position:fixed;bottom:20px;right:20px;display:none;z-index:999;">
+        ↑ </button>
+
+        <script>
+
+            let topBtn = document.getElementById("topBtn");
+
+            window.addEventListener("scroll", function(){
+
+                if(window.scrollY > 300){
+                    topBtn.style.display = "block";
+                } else {
+                    topBtn.style.display = "none";
+                }
+
+            });
+
+            topBtn.onclick = function(){
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            };
+
+            document.querySelectorAll("form").forEach(form => {
+
+                form.addEventListener("submit", function(e){
+
+                    e.preventDefault();
+
+                    let textarea = this.querySelector("textarea");
+                    let commentaire = textarea.value.trim();
+
+                    if(commentaire === ""){
+                        alert("Veuillez saisir un commentaire.");
+                        return;
+                    }
+
+                    let nouveauCommentaire = document.createElement("div");
+                    nouveauCommentaire.className = "border";
+
+                    nouveauCommentaire.innerHTML = `
+                        <strong>Visiteur</strong>
+                        <p>${commentaire}</p>
+                    `;
+
+                    this.parentElement.appendChild(nouveauCommentaire);
+
+                    textarea.value = "";
+
+                    alert("Commentaire publié avec succès !");
+
+                    majCompteurs();
+                });
+
+            });
+
+            document.querySelectorAll(".card-body").forEach(card => {
+
+                let compteur = document.createElement("p");
+                compteur.className = "fw-bold compteur-commentaires";
+
+                card.insertBefore(compteur, card.querySelector("h4"));
+
+            });
+
+            function majCompteurs(){
+
+                document.querySelectorAll(".card-body").forEach(card => {
+
+                    let nb = card.querySelectorAll(".border").length;
+
+                    card.querySelector(".compteur-commentaires").innerHTML =
+                        "Nombre de commentaires : " + nb;
+
+                });
+
+            }
+
+            majCompteurs();
+
+
+            window.onload = function(){
+                alert("Bienvenue dans la rubrique Actualités du BDE !");
+            };
+
+             let darkBtn = document.getElementById("darkModeBtn");
+
+            darkBtn.addEventListener("click", function(){
+
+                document.body.classList.toggle("bg-dark");
+                document.body.classList.toggle("text-white");
+
+            });
+
+        </script>
+    </body>
+</html>
+

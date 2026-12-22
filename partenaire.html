@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Partenaires BDE</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    transition:0.3s;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#121212;
+    color:white;
+}
+
+.partenaires {
+    padding: 40px;
+    text-align: center;
+}
+
+.partenaires h1 {
+    color: #1a73e8;
+    margin-bottom: 10px;
+}
+
+.controls{
+    margin: 20px 0;
+}
+
+.controls input{
+    padding:10px;
+    width:250px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.controls button{
+    padding:10px;
+    border:none;
+    background:#1a73e8;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    margin-left:5px;
+}
+
+.partenaires-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    width: 230px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.3s;
+    opacity:0;
+    transform:translateY(20px);
+    animation:fadeIn 0.5s forwards;
+    position:relative;
+}
+
+body.dark .card{
+    background:#1e1e1e;
+    color:white;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+@keyframes fadeIn{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card i {
+    font-size: 40px;
+    color: #f57c00;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    color: #333;
+}
+
+body.dark .card h3{
+    color:white;
+}
+
+.card p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* ⭐ FAVORITE STAR */
+.star {
+    position:absolute;
+    top:10px;
+    right:10px;
+    font-size:18px;
+    color:#ccc;
+    cursor:pointer;
+}
+
+.star.active{
+    color:gold;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    width:300px;
+}
+
+body.dark .modal-content{
+    background:#222;
+    color:white;
+}
+header{
+    background:#1a73e8;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    text-decoration:underline;
+}
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}
+</style>
+</head>
+
+<body>
+    <header>
+    <img src="logo.png" alt="BDE" height="50" width="60" class="logo">
+
+    <nav>
+        <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="acceuil.html">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" href="event.html" >Événements</a></li>
+                        <li class="nav-item"><a class="nav-link" href="BDE.html" >Le BDE</a></li>
+                        <li class="nav-item"><a class="nav-link" href="adhesion.html" >Adhésion</a></li>
+                        <li class="nav-item"><a class="nav-link" href="actualites.html" >Actualités</a></li>
+                        <li class="nav-item"><a class="nav-link" href="espace.html" >Espace membre</a></li>
+                        <li class="nav-item"><a class="nav-link" href="partenaire.html">Partenaires</a></li>
+                </ul>
+        </div>
+    </nav>
+</header>
+
+<section class="partenaires">
+
+    <h1>Nos Partenaires</h1>
+    <div id="counter"></div>
+
+    <!-- BUTTON MODE -->
+    <div class="controls">
+        <input type="text" id="search" placeholder="Rechercher...">
+        <button onclick="toggleDark()">🌙 Mode Sombre</button>
+        <button onclick="shuffleCards()">Shuffle</button>
+    </div>
+
+    <div class="partenaires-container" id="container">
+
+        <div class="card">
+            <span class="star">⭐</span>
+            <i class="fa-solid fa-building"></i>
+            <h3>TechNova</h3>
+            <p>Partenaire officiel du BDE</p>
+        </div>
+
+        <div class="card">
+            <span class="star">⭐</span>
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>EST</h3>
+            <p>Soutien des étudiants</p>
+        </div>
+
+        <div class="card">
+            <span class="star">⭐</span>
+            <i class="fa-solid fa-store"></i>
+            <h3>Electroplanet</h3>
+            <p>Réductions pour les membres</p>
+        </div>
+
+        <div class="card">
+            <span class="star">⭐</span>
+            <i class="fa-solid fa-school"></i>
+            <h3>ENSA</h3>
+            <p>École nationale d’ingénieurs partenaire</p>
+        </div>
+
+        <div class="card">
+            <span class="star">⭐</span>
+            <i class="fa-solid fa-laptop"></i>
+            <h3>ESGI</h3>
+            <p>École informatique</p>
+        </div>
+
+        <div class="card">
+            <span class="star">⭐</span>
+            <i class="fa-solid fa-basketball"></i>
+            <h3>Decathlon</h3>
+            <p>Partenaire sportif</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+        <button onclick="closeModal()">Fermer</button>
+    </div>
+</div>
+
+<script>
+
+let cards = document.querySelectorAll(".card");
+let search = document.getElementById("search");
+let container = document.getElementById("container");
+let modal = document.getElementById("modal");
+
+/* COUNTER */
+document.getElementById("counter").innerHTML =
+    "Total partenaires: " + cards.length;
+
+/* SEARCH */
+search.addEventListener("keyup", function(){
+    let val = this.value.toLowerCase();
+
+    cards.forEach(card=>{
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(val) ? "block" : "none";
+    });
+});
+
+/* MODAL */
+cards.forEach(card=>{
+    card.addEventListener("click", function(){
+        modal.style.display="flex";
+        document.getElementById("modalTitle").innerText =
+            this.querySelector("h3").innerText;
+
+        document.getElementById("modalText").innerText =
+            this.querySelector("p").innerText;
+    });
+});
+
+/* CLOSE MODAL */
+function closeModal(){
+    modal.style.display="none";
+}
+
+/* SHUFFLE */
+function shuffleCards(){
+    let arr = Array.from(cards);
+    arr.sort(()=>Math.random()-0.5);
+    container.innerHTML="";
+    
+    arr.forEach(c=>container.appendChild(c));
+}
+
+/* DARK MODE */
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+/* FAVORITES */
+cards.forEach(card=>{
+    let star = card.querySelector(".star");
+
+    star.addEventListener("click", function(e){
+        e.stopPropagation();
+        this.classList.toggle("active");
+    });
+});
+
+</script>
+
+</body>
+</html>
